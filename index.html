@@ -1,1 +1,782 @@
-under construction
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infolight Banat SRL | Sisteme Fotovoltaice Timișoara</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0F172A',
+                            dark: '#020617',
+                            gold: '#F59E0B',
+                            amber: '#D97706',
+                            lightGold: '#FEF3C7',
+                            slate: '#F8FAFC',
+                            cyan: '#0EA5E9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1e293b; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-amber-600 via-brand-gold to-yellow-500 text-slate-950 font-semibold text-xs md:text-sm py-2 px-4 text-center shadow-md">
+        <i class="fa-solid fa-solar-panel mr-2"></i> Infolight Banat SRL — Partenerul Tău în Energie Verde din Timișoara!
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="bg-brand-navy border-b border-slate-800 sticky top-0 z-40 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo / Name -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('shop')">
+                <div class="w-11 h-11 bg-brand-gold rounded-xl flex items-center justify-center text-slate-950 text-2xl font-black shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl tracking-tight text-white uppercase flex items-center gap-1.5">
+                        INFOLIGHT <span class="text-brand-gold">BANAT</span>
+                    </h1>
+                    <p class="text-xs text-slate-400 font-medium">Sisteme Fotovoltaice & Componente</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links & Action Buttons -->
+            <nav class="flex items-center space-x-2 sm:space-x-3">
+                <button onclick="switchTab('shop')" id="nav-shop" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-brand-gold text-slate-950">
+                    <i class="fa-solid fa-store mr-1.5"></i> Magazin
+                </button>
+                <button onclick="switchTab('about')" id="nav-about" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
+                    <i class="fa-solid fa-circle-info mr-1.5"></i> Despre Noi
+                </button>
+                <button onclick="switchTab('admin')" id="nav-admin" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-all relative">
+                    <i class="fa-solid fa-server mr-1.5"></i> Backend Admin
+                    <span id="inbox-badge" class="hidden absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full animate-bounce">1</span>
+                </button>
+                <button onclick="toggleCartDrawer()" class="relative p-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl transition-all border border-slate-700 ml-2">
+                    <i class="fa-solid fa-cart-shopping text-lg"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-brand-gold text-slate-950 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-900">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- SHOP TAB -->
+        <section id="tab-shop" class="space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative bg-gradient-to-r from-slate-950 via-slate-900 to-slate-800 rounded-2xl p-6 sm:p-10 border border-slate-800 overflow-hidden shadow-2xl">
+                <div class="max-w-2xl relative z-10 space-y-4">
+                    <span class="inline-block bg-amber-500/10 text-brand-gold border border-amber-500/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Echipamente Profesionale
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                        Invertoare, Panouri și Baterii Litiu de Ultimă Generație
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Soluții complete de stocare și generare a energiei solare pentru locuințe și afaceri. Calitate garantată și consultanță tehnică Infolight Banat Timișoara.
+                    </p>
+                </div>
+                <div class="absolute right-0 top-0 bottom-0 opacity-10 pointer-events-none flex items-center pr-10">
+                    <i class="fa-solid fa-solar-panel text-[220px] text-amber-400"></i>
+                </div>
+            </div>
+
+            <!-- Filter Categories -->
+            <div class="flex items-center justify-between gap-4 border-b border-slate-800 pb-4 overflow-x-auto">
+                <div class="flex items-center gap-2">
+                    <button onclick="filterCatalog('all')" class="cat-btn active px-4 py-2 rounded-lg text-xs font-bold transition-all bg-slate-800 text-brand-gold border border-brand-gold/30">Toate</button>
+                    <button onclick="filterCatalog('panouri')" class="cat-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:bg-slate-800 hover:text-white transition-all">Panouri Solare</button>
+                    <button onclick="filterCatalog('invertoare')" class="cat-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:bg-slate-800 hover:text-white transition-all">Invertoare</button>
+                    <button onclick="filterCatalog('baterii')" class="cat-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:bg-slate-800 hover:text-white transition-all">Acumulatori / Baterii</button>
+                    <button onclick="filterCatalog('accesorii')" class="cat-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:bg-slate-800 hover:text-white transition-all">Structuri & Accesorii</button>
+                </div>
+                <span class="text-xs text-slate-500 whitespace-nowrap" id="product-count">6 produse afișate</span>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE TAB -->
+        <section id="tab-about" class="hidden space-y-10">
+            <div class="bg-slate-950 p-8 sm:p-12 rounded-2xl border border-slate-800 shadow-xl space-y-6">
+                <div class="inline-block bg-amber-500/10 text-brand-gold border border-amber-500/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    Partener Fotovoltaic de Încredere
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Despre Infolight Banat SRL</h2>
+                <p class="text-slate-300 leading-relaxed max-w-3xl">
+                    Suntem o companie românească specializată în furnizarea, furnizarea și instalarea de sisteme fotovoltaice complete și echipamente de energie regenerabilă. Cu sediul central în Timișoara, oferim echipamente certificate internațional pentru sisteme rezidențiale, comerciale și industriale.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-3">
+                    <div class="w-12 h-12 bg-amber-500/10 text-brand-gold rounded-xl flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-tools"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Montaj & Instalare</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Instalare autorizată ANRE pentru sisteme fotovoltaice on-grid, off-grid și hibrid, cu echipe proprii de specialiști.</p>
+                </div>
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-3">
+                    <div class="w-12 h-12 bg-amber-500/10 text-brand-gold rounded-xl flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Distribuție Rapidă</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Furnizăm panouri solare, invertoare și acumulatori litiu de înaltă performanță, direct din stoc sau la comandă.</p>
+                </div>
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-3">
+                    <div class="w-12 h-12 bg-amber-500/10 text-brand-gold rounded-xl flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Consultanță Tehnică</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Dimensionăm gratuit sistemul fotovoltaic potrivit pentru consumul tău, oferind suport complet și mentenanță.</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-950 p-6 sm:p-8 rounded-2xl border border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <h3 class="text-xl font-bold text-white">Informații Contact & Sediu</h3>
+                    <p class="text-xs text-slate-400 mt-1">Str. Constantin Brâncoveanu Nr. 52A, Timișoara, Jud. Timiș | CUI: 40270763</p>
+                </div>
+                <a href="https://www.facebook.com/p/Infolight-Banat-srl-100065423232394/" target="_blank" class="px-5 py-3 bg-brand-gold text-slate-950 font-bold rounded-xl text-xs hover:bg-amber-500 transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-facebook text-lg"></i> Pagina Oficială Facebook
+                </a>
+            </div>
+        </section>
+
+        <!-- BACKEND ADMIN PAGE TAB -->
+        <section id="tab-admin" class="hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-xl">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 bg-brand-gold/10 text-brand-gold border border-brand-gold/20 text-[10px] font-bold rounded uppercase">Backend Panel</span>
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                            Admin Server & Order Mailbox
+                        </h2>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">Inbox destinatar: <span class="text-brand-gold font-mono font-bold">sales@infolightbanat.online</span> (Notificări live de comandă)</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Service Active
+                    </span>
+                    <button onclick="clearInbox()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-2 rounded-lg border border-slate-700 transition-all">
+                        Golire Inbox
+                    </button>
+                </div>
+            </div>
+
+            <!-- Email Client UI -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[500px]">
+                <!-- Mail List -->
+                <div class="lg:col-span-5 bg-slate-950 rounded-xl border border-slate-800 overflow-hidden flex flex-col shadow-xl">
+                    <div class="p-3.5 bg-slate-900 border-b border-slate-800 text-xs font-bold text-slate-400 uppercase tracking-wider flex justify-between items-center">
+                        <span>Comenzi Primite</span>
+                        <span class="bg-slate-800 text-brand-gold px-2 py-0.5 rounded text-[10px]" id="mail-counter">0</span>
+                    </div>
+                    <div id="email-list" class="divide-y divide-slate-800/60 overflow-y-auto max-h-[550px] custom-scrollbar flex-grow">
+                        <!-- Dynamically filled -->
+                    </div>
+                </div>
+
+                <!-- Mail Preview -->
+                <div class="lg:col-span-7 bg-slate-950 rounded-xl border border-slate-800 p-6 flex flex-col justify-between shadow-xl">
+                    <div id="email-view-content" class="space-y-4">
+                        <div class="text-center text-slate-500 py-20">
+                            <i class="fa-solid fa-envelope-open text-5xl mb-3 opacity-30"></i>
+                            <p class="text-sm">Selectează o comandă din lista din stânga pentru detalii.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Shopping Cart Slide-over Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity" onclick="toggleCartDrawer()"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-slate-900 border-l border-slate-800 flex flex-col shadow-2xl">
+                <!-- Header -->
+                <div class="p-6 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-cart-shopping text-brand-gold"></i> Coșul Tău de Cumpărături
+                    </h3>
+                    <button onclick="toggleCartDrawer()" class="text-slate-400 hover:text-white p-1">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-4 custom-scrollbar">
+                    <!-- Dynamic -->
+                </div>
+
+                <!-- Footer Summary & Checkout Button -->
+                <div class="p-6 bg-slate-950 border-t border-slate-800 space-y-4">
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between text-slate-400">
+                            <span>Subtotal (fără TVA)</span>
+                            <span id="cart-subtotal">0 RON</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400">
+                            <span>TVA (9% Fotovoltaice)</span>
+                            <span id="cart-vat">0 RON</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400">
+                            <span>Transport (Timișoara / Național)</span>
+                            <span class="text-emerald-400 font-semibold">GRATUIT</span>
+                        </div>
+                        <div class="border-t border-slate-800 pt-2 flex justify-between text-base font-bold text-white">
+                            <span>Total de Plată</span>
+                            <span id="cart-total" class="text-brand-gold">0 RON</span>
+                        </div>
+                    </div>
+
+                    <button id="btn-checkout" onclick="openCheckoutModal()" disabled class="w-full py-3.5 bg-brand-gold hover:bg-amber-500 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                        <span>Avansează la Plată</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout & Payment Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="absolute inset-0 bg-slate-950/85 backdrop-blur-md" onclick="closeCheckoutModal()"></div>
+        
+        <div class="relative bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl z-10">
+            <div class="p-6 border-b border-slate-800 flex items-center justify-between sticky top-0 bg-slate-900 z-10">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-brand-gold"></i> Finalizare Comandă & Plată Card
+                </h3>
+                <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <form id="payment-form" onsubmit="processPayment(event)" class="p-6 space-y-6">
+                <!-- Customer Details (PRE-POPULATED) -->
+                <div class="space-y-4">
+                    <h4 class="text-xs font-bold text-brand-gold uppercase tracking-wider">1. Date Client & Livrare</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Nume Compleat / Companie *</label>
+                            <input type="text" required id="cust-name" value="Popescu Ion Gabriel" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">E-mail Client *</label>
+                            <input type="email" required id="cust-email" value="popescu.ion@example.ro" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Telefon Contact *</label>
+                            <input type="tel" required id="cust-phone" value="0722 123 456" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Județ / Adresă Livrare *</label>
+                            <input type="text" required id="cust-city" value="Timiș, Timișoara, Str. Revoluției Nr. 12" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Gateway Form (PRE-POPULATED) -->
+                <div class="space-y-4 pt-4 border-t border-slate-800">
+                    <h4 class="text-xs font-bold text-brand-gold uppercase tracking-wider flex items-center justify-between">
+                        <span>2. Opțiune Plată Securizată (Mock Card)</span>
+                        <div class="flex gap-2 text-slate-400 text-lg">
+                            <i class="fa-brands fa-cc-visa"></i>
+                            <i class="fa-brands fa-cc-mastercard"></i>
+                        </div>
+                    </h4>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-4">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Număr Card (Test)</label>
+                            <div class="relative">
+                                <input type="text" required id="card-num" maxlength="19" value="4532 8812 3456 9012" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none tracking-widest">
+                                <i class="fa-solid fa-credit-card absolute right-3 top-3 text-slate-500"></i>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Data Expirare</label>
+                                <input type="text" required id="card-exp" maxlength="5" value="12/28" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">Cod CVC / CVV</label>
+                                <input type="password" required id="card-cvc" maxlength="3" value="888" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-brand-gold focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Amount Summary & Submit -->
+                <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                    <div>
+                        <span class="block text-xs text-slate-400">Suma totală de debitat</span>
+                        <span id="modal-pay-amount" class="text-2xl font-extrabold text-brand-gold">0 RON</span>
+                    </div>
+                    <button type="submit" id="pay-submit-btn" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl shadow-lg transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-lock"></i> Plătește În Siguranță
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="absolute inset-0 bg-slate-950/90 backdrop-blur-md"></div>
+        <div class="relative bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-xl p-8 shadow-2xl z-10 text-center space-y-6">
+            <div class="w-20 h-20 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center mx-auto border border-emerald-500/20 text-4xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div>
+                <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Plată Confirmată Cu Succes</span>
+                <h3 class="text-2xl font-extrabold text-white mt-1">Îți mulțumim pentru comandă!</h3>
+                <p class="text-slate-400 text-sm mt-2">
+                    Comanda a fost înregistrată. Un email de confirmare și detaliile au fost transmise către serverul nostru la <span class="text-brand-gold font-mono">sales@infolightbanat.online</span>.
+                </p>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-left text-xs space-y-2">
+                <div class="flex justify-between"><span class="text-slate-400">ID Comandă:</span> <span id="conf-order-id" class="font-mono text-white font-bold">#INF-0000</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Total Achitat:</span> <span id="conf-order-total" class="font-bold text-brand-gold">0 RON</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Status Livrare:</span> <span class="text-amber-400 font-semibold">În Curs de Procesare (Timișoara)</span></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="closeConfirmationAndOpenAdmin()" class="flex-1 py-3 bg-brand-gold hover:bg-amber-500 text-slate-950 font-bold rounded-xl transition-all">
+                    <i class="fa-solid fa-server mr-1.5"></i> Vezi Mailul în Backend Admin
+                </button>
+                <button onclick="closeConfirmation()" class="flex-1 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl transition-all">
+                    Înapoi la Magazin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-8 mt-12 text-slate-400 text-xs">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <p class="font-bold text-slate-200">INFOLIGHT BANAT SRL</p>
+                <p>CUI: 40270763 | Str. Constantin Brâncoveanu Nr. 52A, Timișoara, Jud. Timiș</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="https://www.facebook.com/p/Infolight-Banat-srl-100065423232394/" target="_blank" class="text-slate-400 hover:text-brand-gold text-lg transition-colors">
+                    <i class="fa-brands fa-facebook"></i> Facebook Official
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Frontend Logic Script -->
+    <script>
+        // --- DATA CATALOG ---
+        const PRODUCTS = [
+            {
+                id: 'pv-01',
+                name: 'Panou Fotovoltaic Monocristalin 450W',
+                category: 'panouri',
+                price: 520,
+                techSpecs: 'Eficiență 21.3%, Tehnologie Half-Cut, Garanție 15 ani',
+                icon: 'fa-solar-panel',
+                tag: 'Bestseller'
+            },
+            {
+                id: 'pv-02',
+                name: 'Inverter Hibrid Trifazat 10kW On/Off Grid',
+                category: 'invertoare',
+                price: 6450,
+                techSpecs: '2 MPPT, Monitorizare Wi-Fi, Compatibil Baterii Litiu',
+                icon: 'fa-bolt-lightning',
+                tag: 'Recomandat'
+            },
+            {
+                id: 'pv-03',
+                name: 'Baterie Litiu LiFePO4 5.12kWh / 100Ah',
+                category: 'baterii',
+                price: 5800,
+                techSpecs: '6000+ Cicluri de încărcare, BMS Integrat, Plug & Play',
+                icon: 'fa-car-battery',
+                tag: 'Stoc Limitat'
+            },
+            {
+                id: 'pv-04',
+                name: 'Invertor Monofazat 5kW MPPT',
+                category: 'invertoare',
+                price: 3100,
+                techSpecs: 'Eficiență 98.2%, Protecție IP65, Răcire Pasivă',
+                icon: 'fa-plug',
+                tag: 'Promo'
+            },
+            {
+                id: 'pv-05',
+                name: 'Kit Structură Montaj Acoperiș Țiglă (6 Panouri)',
+                category: 'accesorii',
+                price: 980,
+                techSpecs: 'Aluminiu Anodizat + Oțel Inox, Rezistență Vânt 130km/h',
+                icon: 'fa-screwdriver-wrench',
+                tag: 'Accesorii'
+            },
+            {
+                id: 'pv-06',
+                name: 'Smart Meter / Contor Inteligent Trifazat',
+                category: 'accesorii',
+                price: 690,
+                techSpecs: 'Măsurare Bidirecțională, Comunicație RS485 Modbus',
+                icon: 'fa-microchip',
+                tag: 'Smart'
+            }
+        ];
+
+        // --- GLOBAL APP STATE ---
+        let cart = [];
+        let mockEmails = [];
+        let currentFilter = 'all';
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCatalog();
+            updateCartUI();
+        });
+
+        // --- NAVIGATION TABS (Shop / About / Admin) ---
+        function switchTab(tab) {
+            document.getElementById('tab-shop').classList.toggle('hidden', tab !== 'shop');
+            document.getElementById('tab-about').classList.toggle('hidden', tab !== 'about');
+            document.getElementById('tab-admin').classList.toggle('hidden', tab !== 'admin');
+
+            const btnShop = document.getElementById('nav-shop');
+            const btnAbout = document.getElementById('nav-about');
+            const btnAdmin = document.getElementById('nav-admin');
+
+            // Reset buttons style
+            [btnShop, btnAbout, btnAdmin].forEach(btn => {
+                btn.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-all relative";
+            });
+
+            if (tab === 'shop') {
+                btnShop.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-brand-gold text-slate-950";
+            } else if (tab === 'about') {
+                btnAbout.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-brand-gold text-slate-950";
+            } else if (tab === 'admin') {
+                btnAdmin.className = "px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-brand-gold text-slate-950 relative";
+                document.getElementById('inbox-badge').classList.add('hidden');
+            }
+        }
+
+        // --- CATALOG RENDERING & FILTERING ---
+        function renderCatalog() {
+            const grid = document.getElementById('product-grid');
+            const filtered = currentFilter === 'all' 
+                ? PRODUCTS 
+                : PRODUCTS.filter(p => p.category === currentFilter);
+
+            document.getElementById('product-count').textContent = `${filtered.length} produse afișate`;
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="bg-slate-950 rounded-2xl border border-slate-800/80 p-5 flex flex-col justify-between hover:border-brand-gold/50 transition-all duration-300 hover:shadow-xl group">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-brand-gold text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid ${product.icon}"></i>
+                            </div>
+                            <span class="text-[10px] uppercase font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-brand-gold border border-amber-500/20">
+                                ${product.tag}
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-lg text-white group-hover:text-brand-gold transition-colors">${product.name}</h3>
+                            <p class="text-xs text-slate-400 mt-1">${product.techSpecs}</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-4 border-t border-slate-900 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-500 block">Preț / buc</span>
+                            <span class="text-xl font-black text-white">${product.price} <span class="text-xs font-semibold text-slate-400">RON</span></span>
+                        </div>
+                        <button onclick="addToCart('${product.id}')" class="px-4 py-2 bg-slate-800 hover:bg-brand-gold hover:text-slate-950 text-slate-200 rounded-xl font-bold text-xs transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Adaugă
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCatalog(category) {
+            currentFilter = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = "cat-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:bg-slate-800 hover:text-white transition-all";
+            });
+            event.target.className = "cat-btn active px-4 py-2 rounded-lg text-xs font-bold transition-all bg-slate-800 text-brand-gold border border-brand-gold/30";
+            renderCatalog();
+        }
+
+        // --- SHOPPING CART MANAGEMENT ---
+        // MODIFICATION 1: Items are added without automatically opening the cart drawer.
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== productId);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const cartCountBadge = document.getElementById('cart-count');
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            
+            cartCountBadge.textContent = totalQty;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 text-slate-500">
+                        <i class="fa-solid fa-basket-shopping text-4xl mb-3 opacity-30"></i>
+                        <p class="text-sm">Coșul tău este gol momentan.</p>
+                    </div>
+                `;
+                document.getElementById('btn-checkout').disabled = true;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between gap-3">
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-sm text-white">${item.name}</h4>
+                            <span class="text-xs text-brand-gold font-semibold">${item.price} RON x ${item.qty}</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-lg p-1">
+                            <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center justify-center font-bold text-xs">-</button>
+                            <span class="text-xs font-bold text-white px-1">${item.qty}</span>
+                            <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 flex items-center justify-center font-bold text-xs">+</button>
+                        </div>
+                    </div>
+                `).join('');
+                document.getElementById('btn-checkout').disabled = false;
+            }
+
+            // Calculations
+            const netSubtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const vatTax = Math.round(netSubtotal * 0.09); // 9% PV Reduced VAT
+            const grandTotal = netSubtotal + vatTax;
+
+            document.getElementById('cart-subtotal').textContent = `${netSubtotal.toLocaleString()} RON`;
+            document.getElementById('cart-vat').textContent = `${vatTax.toLocaleString()} RON`;
+            document.getElementById('cart-total').textContent = `${grandTotal.toLocaleString()} RON`;
+            document.getElementById('modal-pay-amount').textContent = `${grandTotal.toLocaleString()} RON`;
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        // --- CHECKOUT & MOCK PAYMENT PROCESS ---
+        function openCheckoutModal() {
+            toggleCartDrawer();
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function processPayment(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('pay-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch animate-spin"></i> Se procesează plata...`;
+
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Plătește În Siguranță`;
+
+                const orderId = 'INF-' + Math.floor(100000 + Math.random() * 900000);
+                const custName = document.getElementById('cust-name').value;
+                const custEmail = document.getElementById('cust-email').value;
+                const custPhone = document.getElementById('cust-phone').value;
+                const custCity = document.getElementById('cust-city').value;
+                
+                const netSubtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+                const vatTax = Math.round(netSubtotal * 0.09);
+                const grandTotal = netSubtotal + vatTax;
+
+                closeCheckoutModal();
+                document.getElementById('conf-order-id').textContent = `#${orderId}`;
+                document.getElementById('conf-order-total').textContent = `${grandTotal.toLocaleString()} RON`;
+                document.getElementById('confirmation-modal').classList.remove('hidden');
+
+                generateMockEmail(orderId, custName, custEmail, custPhone, custCity, [...cart], grandTotal);
+
+                cart = [];
+                updateCartUI();
+            }, 1200);
+        }
+
+        function closeConfirmation() {
+            document.getElementById('confirmation-modal').classList.add('hidden');
+        }
+
+        function closeConfirmationAndOpenAdmin() {
+            closeConfirmation();
+            switchTab('admin');
+        }
+
+        // --- BACKEND MOCK INBOX ENGINE ---
+        function generateMockEmail(orderId, name, email, phone, city, items, total) {
+            const emailObj = {
+                id: Date.now(),
+                orderId: orderId,
+                sender: `${name} <${email}>`,
+                subject: `Comandă nouă înregistrată #${orderId} - Infolight Banat SRL`,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                date: new Date().toLocaleDateString('ro-RO'),
+                content: {
+                    customer: { name, email, phone, city },
+                    items: items,
+                    totalAmount: total
+                }
+            };
+
+            mockEmails.unshift(emailObj);
+            renderEmailList();
+            document.getElementById('inbox-badge').classList.remove('hidden');
+            
+            viewEmail(emailObj.id);
+        }
+
+        function renderEmailList() {
+            const listContainer = document.getElementById('email-list');
+            document.getElementById('mail-counter').textContent = mockEmails.length;
+
+            if (mockEmails.length === 0) {
+                listContainer.innerHTML = `<div class="p-8 text-center text-slate-500 text-xs">Nicio comandă primită în inbox admin.</div>`;
+                return;
+            }
+
+            listContainer.innerHTML = mockEmails.map(mail => `
+                <div onclick="viewEmail(${mail.id})" class="p-4 hover:bg-slate-900 cursor-pointer transition-colors space-y-1">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-xs text-white truncate max-w-[180px]">${mail.sender}</span>
+                        <span class="text-[10px] text-slate-500">${mail.time}</span>
+                    </div>
+                    <p class="text-xs font-medium text-brand-gold truncate">${mail.subject}</p>
+                    <p class="text-[11px] text-slate-400 truncate">Suma achitată: ${mail.content.totalAmount.toLocaleString()} RON via Card</p>
+                </div>
+            `).join('');
+        }
+
+        function viewEmail(mailId) {
+            const mail = mockEmails.find(m => m.id === mailId);
+            const viewContainer = document.getElementById('email-view-content');
+
+            if (!mail) return;
+
+            viewContainer.innerHTML = `
+                <div class="border-b border-slate-800 pb-4 space-y-2">
+                    <div class="flex justify-between items-start">
+                        <h3 class="font-extrabold text-lg text-white">${mail.subject}</h3>
+                        <span class="text-xs text-slate-500 bg-slate-900 px-2.5 py-1 rounded border border-slate-800">${mail.date} - ${mail.time}</span>
+                    </div>
+                    <div class="text-xs text-slate-400">
+                        <p><strong class="text-slate-300">Către:</strong> sales@infolightbanat.online</p>
+                        <p><strong class="text-slate-300">De la:</strong> ${mail.sender}</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-xs text-slate-300 py-2">
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-1">
+                        <p class="font-bold text-white mb-2 text-sm"><i class="fa-solid fa-user text-brand-gold mr-1"></i> Date Client & Livrare:</p>
+                        <p><strong>Nume:</strong> ${mail.content.customer.name}</p>
+                        <p><strong>Email:</strong> ${mail.content.customer.email}</p>
+                        <p><strong>Telefon:</strong> ${mail.content.customer.phone}</p>
+                        <p><strong>Adresă Livrare:</strong> ${mail.content.customer.city}</p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="font-bold text-white"><i class="fa-solid fa-boxes-stacked text-brand-gold mr-1"></i> Produse Comandate:</p>
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-slate-500">
+                                    <th class="py-2">Produs</th>
+                                    <th class="py-2 text-center">Cant.</th>
+                                    <th class="py-2 text-right">Preț unitar</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/50">
+                                ${mail.content.items.map(item => `
+                                    <tr>
+                                        <td class="py-2 text-white font-medium">${item.name}</td>
+                                        <td class="py-2 text-center text-slate-400">${item.qty}</td>
+                                        <td class="py-2 text-right text-brand-gold">${item.price} RON</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="border-t border-slate-800 pt-3 flex justify-between items-center text-sm font-bold">
+                        <span class="text-white">TOTAL PLATĂ CARD:</span>
+                        <span class="text-emerald-400 text-lg">${mail.content.totalAmount.toLocaleString()} RON</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function clearInbox() {
+            mockEmails = [];
+            renderEmailList();
+            document.getElementById('email-view-content').innerHTML = `
+                <div class="text-center text-slate-500 py-20">
+                    <i class="fa-solid fa-envelope-open text-5xl mb-3 opacity-30"></i>
+                    <p class="text-sm">Inbox gol.</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
